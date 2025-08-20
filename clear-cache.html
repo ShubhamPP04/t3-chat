@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear T3Chat Cache</title>
+</head>
+<body>
+    <h1>T3Chat Cache Clearer</h1>
+    <p>This page will clear your T3Chat localStorage cache to fix model selection issues.</p>
+    
+    <button onclick="clearCache()">Clear Cache</button>
+    <div id="status"></div>
+    
+    <script>
+        function clearCache() {
+            // Clear all T3Chat related localStorage items
+            localStorage.removeItem('t3chat:selectedModel');
+            localStorage.removeItem('t3chat:threads');
+            localStorage.removeItem('t3chat:activeThreadId');
+            localStorage.removeItem('t3chat:toolkits');
+            
+            document.getElementById('status').innerHTML = '<p style="color: green;">✅ Cache cleared! You can now close this page and refresh the main app.</p>';
+        }
+        
+        // Show current stored values
+        window.onload = function() {
+            const model = localStorage.getItem('t3chat:selectedModel');
+            if (model) {
+                document.getElementById('status').innerHTML = `<p>Current stored model: <strong>${model}</strong></p>`;
+            } else {
+                document.getElementById('status').innerHTML = '<p>No model currently stored in cache.</p>';
+            }
+        }
+    </script>
+</body>
+</html>
